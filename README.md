@@ -25,7 +25,7 @@ streamlit run app.py
 
 ### GitHub Pages (static project overview)
 
-The overview is in `site/index.html` and deploys through `.github/workflows/pages.yml`. In the repository, open **Settings → Pages**, choose **GitHub Actions** as the build and deployment source, and save. The published page is [rayan-141.github.io/GE-Aviation-Maintenance-Compliance-Agent](https://rayan-141.github.io/GE-Aviation-Maintenance-Compliance-Agent/). It provides a primary Streamlit link and supporting links to the source, viva guide, walkthrough, and slides.
+The overview is in the root `index.html`. Pages is set to publish from the `main` branch root, so each push publishes the page automatically. The `.nojekyll` file tells Pages to serve the static files directly. The published page is [rayan-141.github.io/GE-Aviation-Maintenance-Compliance-Agent](https://rayan-141.github.io/GE-Aviation-Maintenance-Compliance-Agent/). It provides the primary Streamlit link and supporting links to the source, viva guide, walkthrough, and slides.
 
 The first launch seeds `database/compliance_real_demo.db` from `data/mock/demo_data.json`. The FAA rule is real; the classroom SB example, aircraft registrations, installed-part records, cycle counts and maintenance records are synthetic training values. The **Run compliance scan** button creates a Pydantic-validated report and persistent audit entry. The app includes a report browser, source link, evaluation summary and reviewer controls.
 
