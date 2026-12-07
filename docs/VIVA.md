@@ -1,5 +1,7 @@
 # Technical viva: concise answers
 
+For the full question-by-question project, case-study, code, architecture, AI/RAG/LLM, testing, database, comparison, and demonstration guide, see [VIVA_PREPARATION.md](VIVA_PREPARATION.md). This file is a shorter quick-reference Q&A.
+
 ## Project and aviation context
 
 **What problem does the project address?** It demonstrates a way to organize aircraft configuration, bulletin applicability, maintenance evidence, status flags, citations, and review audit records.

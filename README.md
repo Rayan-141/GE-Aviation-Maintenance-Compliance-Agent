@@ -2,7 +2,7 @@
 
 **Interactive demo (primary):** [Deploy / open in Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=Rayan-141/GE-Aviation-Maintenance-Compliance-Agent&branch=main&mainModule=app.py) · **Project page:** [GitHub Pages](https://rayan-141.github.io/GE-Aviation-Maintenance-Compliance-Agent/) · **Source:** [GitHub repository](https://github.com/Rayan-141/GE-Aviation-Maintenance-Compliance-Agent)
 
-The Streamlit link opens the project’s prefilled deployment page. The first deployment must be completed by a GitHub repository admin in Streamlit Community Cloud; Streamlit then creates the permanent `*.streamlit.app` app URL. GitHub Pages hosts the static overview and links to the interactive Streamlit demo.
+The Streamlit link opens the project’s prefilled deployment page. The first deployment must be completed by a GitHub repository admin in Streamlit Community Cloud; Streamlit then creates the permanent `*.streamlit.app` app URL. GitHub Pages hosts the static overview and links to the interactive Streamlit demo. For viva study, start with [`docs/VIVA_PREPARATION.md`](docs/VIVA_PREPARATION.md).
 
 An educational prototype that compares **synthetic training-aircraft records** with one real, public FAA Airworthiness Directive (AD 2026-04-09) and one clearly fictional service-bulletin format example. It highlights a possible source match, cycle trigger, missing evidence, citation, escalation and human review. It is not an airworthiness or dispatch decision system.
 
