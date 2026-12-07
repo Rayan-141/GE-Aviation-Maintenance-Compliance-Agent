@@ -1,0 +1,7 @@
+[
+  {"aircraft_id":"AIR-001","expected_status":"COMPLIANT","escalation_expected":false,"scenario":"GEnx model and part number appear in the AD, but the training serial number is not one of the three listed serials."},
+  {"aircraft_id":"AIR-002","expected_status":"OVERDUE","escalation_expected":true,"scenario":"Training record matches a listed serial and reports 7,701 cycles since new without completion evidence."},
+  {"aircraft_id":"AIR-003","expected_status":"OPEN","escalation_expected":false,"scenario":"Training record matches a listed serial and reports 7,200 cycles; the configured trigger has not been reached."},
+  {"aircraft_id":"AIR-004","expected_status":"OPEN","escalation_expected":false,"scenario":"The sample CFM56-7B record matches an illustrative classroom service-bulletin format example."},
+  {"aircraft_id":"AIR-005","expected_status":"UNKNOWN","escalation_expected":true,"scenario":"GEnx and part number match, but serial and cycles are missing, so applicability and status cannot be resolved."}
+]

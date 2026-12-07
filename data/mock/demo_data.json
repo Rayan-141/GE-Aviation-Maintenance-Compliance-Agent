@@ -1,0 +1,28 @@
+{
+  "aircraft": [
+    {"aircraft_id":"AIR-001","aircraft_model":"Boeing 787-9 (training record)","registration":"DEMO-001","engine_ids":["ENG-001"]},
+    {"aircraft_id":"AIR-002","aircraft_model":"Boeing 787-9 (training record)","registration":"DEMO-002","engine_ids":["ENG-002"]},
+    {"aircraft_id":"AIR-003","aircraft_model":"Boeing 787-9 (training record)","registration":"DEMO-003","engine_ids":["ENG-003"]},
+    {"aircraft_id":"AIR-004","aircraft_model":"Boeing 737-800 (training record)","registration":"DEMO-004","engine_ids":["ENG-004"]},
+    {"aircraft_id":"AIR-005","aircraft_model":"Boeing 787-9 (training record)","registration":"DEMO-005","engine_ids":["ENG-005"]}
+  ],
+  "engines": [
+    {"engine_id":"ENG-001","aircraft_id":"AIR-001","engine_model":"GEnx-1B64","engine_serial":"TRAINING-ENG-001"},
+    {"engine_id":"ENG-002","aircraft_id":"AIR-002","engine_model":"GEnx-1B64","engine_serial":"TRAINING-ENG-002"},
+    {"engine_id":"ENG-003","aircraft_id":"AIR-003","engine_model":"GEnx-1B64","engine_serial":"TRAINING-ENG-003"},
+    {"engine_id":"ENG-004","aircraft_id":"AIR-004","engine_model":"CFM56-7B","engine_serial":"TRAINING-ENG-004"},
+    {"engine_id":"ENG-005","aircraft_id":"AIR-005","engine_model":"GEnx-1B64","engine_serial":"TRAINING-ENG-005"}
+  ],
+  "parts": [
+    {"part_id":"PART-001","aircraft_id":"AIR-001","part_number":"2357M35P02","serial_number":"TRAINING-SN-100","cycles_since_new":4000,"piece_part_exposure_after_effective":false},
+    {"part_id":"PART-002","aircraft_id":"AIR-002","part_number":"2357M35P02","serial_number":"TMT214T8","cycles_since_new":7701,"piece_part_exposure_after_effective":false},
+    {"part_id":"PART-003","aircraft_id":"AIR-003","part_number":"2357M35P02","serial_number":"TMT214T9","cycles_since_new":7200,"piece_part_exposure_after_effective":false},
+    {"part_id":"PART-004","aircraft_id":"AIR-004","part_number":"CFM-PART-EXAMPLE","serial_number":"TRAINING-SN-400","cycles_since_new":1200,"piece_part_exposure_after_effective":false},
+    {"part_id":"PART-005","aircraft_id":"AIR-005","part_number":"2357M35P02","serial_number":null,"cycles_since_new":null,"piece_part_exposure_after_effective":null}
+  ],
+  "bulletins": [
+    {"bulletin_id":"FAA-AD-2026-04-09","document_type":"AD","issuer":"Federal Aviation Administration","revision":"Final rule · 2026-02-24","affected_engine_models":["GEnx-1B64","GEnx-1B64/P1","GEnx-1B64/P2","GEnx-1B67","GEnx-1B67/P1","GEnx-1B67/P2","GEnx-1B70","GEnx-1B70/75/P1","GEnx-1B70/75/P2","GEnx-1B70/P1","GEnx-1B70/P2","GEnx-1B70C/P1","GEnx-1B70C/P2","GEnx-1B74/75/P1","GEnx-1B74/75/P2","GEnx-1B76/P2","GEnx-1B76A/P2","GEnx-2B67","GEnx-2B67/P","GEnx-2B67B"],"affected_parts":["2357M35P02"],"affected_serial_numbers":["TMT214T8","TMT214T9","TMT218UA"],"mandatory":true,"safety_critical":true,"source_file":"FAA-AD-2026-04-09.pdf","source_section":"(c) Applicability; (h) Required Actions","regulation_citation":"14 CFR 39.13","source_url":"https://www.govinfo.gov/content/pkg/FR-2026-02-24/pdf/2026-03613.pdf","effective_date":"2026-03-11","due_cycles_since_new":7700,"due_date":null,"action_summary":"Remove the affected HPC stage 5 blisk from service and replace it with an eligible part at the next piece-part exposure or before exceeding 7,700 cycles since new, whichever occurs first after the effective date."},
+    {"bulletin_id":"TRAINING-SB-001","document_type":"SB","issuer":"Fictional classroom example","revision":"Illustrative revision A","affected_engine_models":["CFM56-7B"],"affected_parts":[],"affected_serial_numbers":[],"mandatory":false,"safety_critical":false,"source_file":"TRAINING-SB-001.md","source_section":"Section 2 · Record-index example","regulation_citation":"Training document; no regulation citation","source_url":null,"effective_date":null,"due_cycles_since_new":null,"due_date":"2027-12-31","action_summary":"Classroom exercise: check that the sample document index includes a revision field. This is not an aircraft maintenance instruction."}
+  ],
+  "maintenance_records": []
+}
