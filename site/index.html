@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project 46: an educational GE Aviation maintenance compliance agent demo, built with Streamlit, LangGraph, LangChain, MCP, Pydantic, and SQLite.">
+  <title>GE Aviation | Maintenance Compliance Agent</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --panel:#121d30; --line:#263751; --text:#eef4ff; --muted:#aebbd0; --blue:#77aaff; --cyan:#62dfd0; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(ellipse at 85% 0%,#18345a 0,transparent 38%),var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .wrap { width:min(1100px,92%); margin:auto; }
+    header { padding:22px 0; display:flex; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid var(--line); }
+    .brand { font-weight:750; letter-spacing:.02em; }
+    nav { display:flex; gap:20px; flex-wrap:wrap; }
+    a { color:var(--blue); text-decoration:none; } a:hover { text-decoration:underline; }
+    nav a { color:var(--muted); font-size:.94rem; }
+    main { padding:76px 0 50px; }
+    .eyebrow { color:var(--cyan); text-transform:uppercase; font-size:.78rem; letter-spacing:.14em; font-weight:700; }
+    h1 { max-width:850px; font-size:clamp(2.4rem,6vw,4.7rem); line-height:1.06; letter-spacing:-.045em; margin:15px 0 20px; }
+    .lead { max-width:760px; color:var(--muted); font-size:1.17rem; }
+    .notice { margin:30px 0; padding:16px 20px; border:1px solid #665729; border-left:4px solid #f0c96c; border-radius:12px; background:#2b2718; color:#f7e8b4; }
+    .actions { display:flex; gap:13px; flex-wrap:wrap; margin:26px 0 12px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:11px 18px; border-radius:10px; font-weight:700; }
+    .primary { color:#06101d; background:var(--cyan); }
+    .secondary { color:var(--text); border:1px solid #62738d; background:#101a2a; }
+    .hint { color:var(--muted); font-size:.9rem; }
+    section { padding:44px 0; border-top:1px solid var(--line); }
+    h2 { font-size:1.7rem; margin:0 0 18px; letter-spacing:-.02em; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .card { border:1px solid var(--line); border-radius:14px; padding:20px; background:linear-gradient(145deg,#142137,#101a2a); }
+    .card h3 { margin:0 0 6px; font-size:1.08rem; }
+    .card p { color:var(--muted); margin:0; }
+    .steps { counter-reset:step; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0; list-style:none; }
+    .steps li { counter-increment:step; padding:16px; border:1px solid var(--line); border-radius:12px; background:#101a2a; }
+    .steps li::before { content:counter(step) ". "; color:var(--cyan); font-weight:800; }
+    .stack { color:var(--muted); }
+    footer { padding:25px 0 45px; color:var(--muted); border-top:1px solid var(--line); font-size:.9rem; }
+    @media(max-width:760px) { header { align-items:flex-start; flex-direction:column; } .grid,.steps { grid-template-columns:1fr; } main { padding-top:48px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">PROJECT 46 · AVIATION COMPLIANCE</div>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a><a href="#workflow">How it works</a><a href="#technology">Technology</a><a href="https://github.com/Rayan-141/GE-Aviation-Maintenance-Compliance-Agent">GitHub</a>
+      </nav>
+    </header>
+    <main id="overview">
+      <div class="eyebrow">LLMs · RAG · Agentic AI</div>
+      <h1>Maintenance compliance, made easier to review.</h1>
+      <p class="lead">An educational project that checks aircraft training records against loaded directive examples, shows the source evidence, and routes overdue or incomplete examples to human review.</p>
+      <div class="notice"><strong>Training demo only.</strong> The FAA AD source is real. Aircraft, installed parts, cycle counts, and maintenance records are synthetic; TRAINING-SB-001 is fictional. This project does not determine airworthiness or authorize maintenance or flight.</div>
+      <div class="actions">
+        <a class="button primary" href="https://share.streamlit.io/deploy?repository=Rayan-141/GE-Aviation-Maintenance-Compliance-Agent&amp;branch=main&amp;mainModule=app.py">Open the Streamlit app</a>
+        <a class="button secondary" href="https://github.com/Rayan-141/GE-Aviation-Maintenance-Compliance-Agent">View source on GitHub</a>
+      </div>
+      <p class="hint">Streamlit is the interactive demo. First-time visitors may need to deploy it from the linked public GitHub repository in Streamlit Community Cloud.</p>
+    </main>
+
+    <section id="workflow">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Select an aircraft.</strong> Load its sample engine, installed part, serial number, and history.</li>
+        <li><strong>Check applicability.</strong> Deterministic rules compare the configuration with the loaded directive and bulletin metadata.</li>
+        <li><strong>Find supporting text.</strong> Retrieval searches the documents and shows the matching source passage and citation.</li>
+        <li><strong>Check completion and triggers.</strong> The rules classify the training record as complete, open, overdue, or needing more information.</li>
+        <li><strong>Escalate when needed.</strong> Overdue and unknown cases are flagged for maintenance-lead review; defer requests are blocked.</li>
+        <li><strong>Save and evaluate.</strong> SQLite records scans and reviews; the five example cases can be compared with ground truth.</li>
+      </ol>
+    </section>
+
+    <section id="technology">
+      <h2>Project components</h2>
+      <div class="grid">
+        <article class="card"><h3>Streamlit</h3><p>Interactive aircraft selector, scan results, report browser, audit trail, and evaluation.</p></article>
+        <article class="card"><h3>LangGraph + MCP</h3><p>Explicit scan workflow and read-only aircraft, bulletin, history, and part lookup tools.</p></article>
+        <article class="card"><h3>LangChain + RAG</h3><p>Document loading, splitting, and retrieval of cited text; retrieval does not decide compliance.</p></article>
+        <article class="card"><h3>Pydantic + guardrails</h3><p>Typed reports, citation checks, required escalation, and a no-defer safety guardrail.</p></article>
+        <article class="card"><h3>SQLite</h3><p>Local storage for sample records, scan reports, and review audit events.</p></article>
+        <article class="card"><h3>Learning resources</h3><p><a href="https://github.com/Rayan-141/GE-Aviation-Maintenance-Compliance-Agent/blob/main/docs/VIVA.md">Viva Q&amp;A</a> · <a href="https://github.com/Rayan-141/GE-Aviation-Maintenance-Compliance-Agent/blob/main/docs/PROJECT_WALKTHROUGH.md">Code walkthrough</a> · <a href="https://github.com/Rayan-141/GE-Aviation-Maintenance-Compliance-Agent/blob/main/outputs/GE_Aviation_Maintenance_Compliance_Agent.pptx">Presentation slides</a></p></article>
+      </div>
+      <p class="stack">The demo uses explicit rules for status and escalation. An optional model-based formatting step cannot override those results.</p>
+    </section>
+
+    <section id="demo-cases">
+      <h2>Try these demo cases</h2>
+      <div class="grid">
+        <article class="card"><h3>AIR-001 · No match</h3><p>See how the app handles a training serial outside the loaded AD effectivity.</p></article>
+        <article class="card"><h3>AIR-002 · Overdue</h3><p>Review the sample cycle trigger, source citation, and mandatory escalation.</p></article>
+        <article class="card"><h3>AIR-005 · Missing information</h3><p>See why incomplete records produce UNKNOWN and go to human review.</p></article>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>Project 46 · GE Aviation Maintenance Compliance Agent</strong></p>
+      <p>Educational prototype only. Use authoritative current aviation documents and qualified personnel for real maintenance decisions.</p>
+      <p><a href="https://github.com/Rayan-141/GE-Aviation-Maintenance-Compliance-Agent">GitHub repository</a> · <a href="https://share.streamlit.io/deploy?repository=Rayan-141/GE-Aviation-Maintenance-Compliance-Agent&amp;branch=main&amp;mainModule=app.py">Streamlit Community Cloud</a></p>
+    </footer>
+  </div>
+</body>
+</html>

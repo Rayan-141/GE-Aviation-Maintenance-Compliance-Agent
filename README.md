@@ -1,5 +1,9 @@
 # GE Aviation Maintenance Compliance Agent (Project 46)
 
+**Interactive demo (primary):** [Deploy / open in Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=Rayan-141/GE-Aviation-Maintenance-Compliance-Agent&branch=main&mainModule=app.py) · **Project page:** [GitHub Pages](https://rayan-141.github.io/GE-Aviation-Maintenance-Compliance-Agent/) · **Source:** [GitHub repository](https://github.com/Rayan-141/GE-Aviation-Maintenance-Compliance-Agent)
+
+The Streamlit link opens the project’s prefilled deployment page. The first deployment must be completed by a GitHub repository admin in Streamlit Community Cloud; Streamlit then creates the permanent `*.streamlit.app` app URL. GitHub Pages hosts the static overview and links to the interactive Streamlit demo.
+
 An educational prototype that compares **synthetic training-aircraft records** with one real, public FAA Airworthiness Directive (AD 2026-04-09) and one clearly fictional service-bulletin format example. It highlights a possible source match, cycle trigger, missing evidence, citation, escalation and human review. It is not an airworthiness or dispatch decision system.
 
 ## Quick start
@@ -10,6 +14,18 @@ source .venv/bin/activate       # Windows: .venv\\Scripts\\activate
 python -m pip install -r requirements.txt
 streamlit run app.py
 ```
+
+## Deploy online
+
+### Streamlit Community Cloud (interactive app)
+
+1. Open the [prefilled Streamlit deployment page](https://share.streamlit.io/deploy?repository=Rayan-141/GE-Aviation-Maintenance-Compliance-Agent&branch=main&mainModule=app.py).
+2. Sign in with GitHub, select branch `main` and entrypoint `app.py`, then click **Deploy**.
+3. Share the permanent app URL Streamlit gives you. GitHub updates will trigger app updates.
+
+### GitHub Pages (static project overview)
+
+The overview is in `site/index.html` and deploys through `.github/workflows/pages.yml`. In the repository, open **Settings → Pages**, choose **GitHub Actions** as the build and deployment source, and save. The published page is [rayan-141.github.io/GE-Aviation-Maintenance-Compliance-Agent](https://rayan-141.github.io/GE-Aviation-Maintenance-Compliance-Agent/). It provides a primary Streamlit link and supporting links to the source, viva guide, walkthrough, and slides.
 
 The first launch seeds `database/compliance_real_demo.db` from `data/mock/demo_data.json`. The FAA rule is real; the classroom SB example, aircraft registrations, installed-part records, cycle counts and maintenance records are synthetic training values. The **Run compliance scan** button creates a Pydantic-validated report and persistent audit entry. The app includes a report browser, source link, evaluation summary and reviewer controls.
 
